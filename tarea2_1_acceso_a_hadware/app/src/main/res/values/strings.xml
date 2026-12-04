@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GiroControl</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_giroscopio">Giroscopio</string>
+    <string name="nav_historial">Historial</string>
+
+    <!-- Inicio -->
+    <string name="inicio_titulo">Control por Giroscopio</string>
+    <string name="inicio_subtitulo">Ejecuta aplicaciones mediante movimientos de rotación en los ejes X, Y y Z.</string>
+    <string name="inicio_hardware_titulo">Estado del Hardware</string>
+    <string name="inicio_sensor_disponible">Giroscopio detectado y disponible</string>
+    <string name="inicio_sensor_no_disponible">Este dispositivo no cuenta con sensor de giroscopio</string>
+    <string name="inicio_reglas_titulo">Acciones por Eje Predominante</string>
+    <string name="inicio_regla_x">Eje X predominante → Abrir Microsoft Word</string>
+    <string name="inicio_regla_y">Eje Y predominante → Abrir Google / Navegador</string>
+    <string name="inicio_regla_z">Eje Z predominante → Abrir Reproductor Multimedia</string>
+    <string name="inicio_nota_estabilidad">Para evitar aperturas repetidas, la app solo dispara una acción al superar el umbral y exige regresar a una posición estable antes de la siguiente.</string>
+    <string name="inicio_btn_ir_giroscopio">Ir al Monitor de Giroscopio</string>
+
+    <!-- Giroscopio -->
+    <string name="giro_titulo">Monitor en Tiempo Real</string>
+    <string name="giro_estado_listo">Estado: Listo para detectar movimiento</string>
+    <string name="giro_estado_esperando">Estado: Acción ejecutada, regresa a posición estable</string>
+    <string name="giro_estado_pausado">Estado: Monitoreo pausado</string>
+    <string name="giro_estado_sin_sensor">Estado: Giroscopio no disponible en este dispositivo</string>
+    <string name="giro_eje_x">Eje X (rad/s)</string>
+    <string name="giro_eje_y">Eje Y (rad/s)</string>
+    <string name="giro_eje_z">Eje Z (rad/s)</string>
+    <string name="giro_umbral_label">Umbral de activación: %.1f rad/s</string>
+    <string name="giro_switch_activo">Detección activa</string>
+    <string name="giro_ultima_accion_titulo">Última acción</string>
+    <string name="giro_sin_accion">Ninguna acción ejecutada aún.</string>
+
+    <!-- Historial -->
+    <string name="historial_titulo">Historial de Acciones</string>
+    <string name="historial_vacio">Aún no se han registrado acciones del giroscopio.</string>
+    <string name="historial_limpiar">Limpiar</string>
+    <string name="historial_confirmar_limpiar_titulo">Limpiar historial</string>
+    <string name="historial_confirmar_limpiar_msg">¿Deseas eliminar todos los registros de acciones?</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="cancelar">Cancelar</string>
+</resources>

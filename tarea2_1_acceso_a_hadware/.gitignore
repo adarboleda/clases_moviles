@@ -1,0 +1,11 @@
+# Archivos generados por Gradle y Android Studio
+.gradle/
+build/
+.idea/
+*.iml
+local.properties
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
