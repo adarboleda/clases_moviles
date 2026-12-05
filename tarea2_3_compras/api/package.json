@@ -1,0 +1,17 @@
+{
+  "name": "api-voltio",
+  "version": "1.0.0",
+  "description": "API REST de la tienda Voltio: sesión, catálogo, pedidos y notificaciones push con Firebase Cloud Messaging",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "reset": "node src/reset.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "firebase-admin": "^14.5.1"
+  }
+}

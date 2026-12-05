@@ -1,0 +1,4 @@
+node_modules/
+data/
+# clave privada de la cuenta de servicio de Firebase: nunca se sube al repositorio
+serviceAccountKey.json

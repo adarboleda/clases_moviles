@@ -1,0 +1,1225 @@
+\documentclass[12pt,a4paper]{article}
+
+% ---------- Paquetes ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{times}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc}
+\usepackage[authoryear,round]{natbib}
+\usepackage{hyperref}
+\usepackage{url}
+
+\onehalfspacing
+\setlength{\parindent}{1.27cm}
+% Evita que palabras largas en \texttt se salgan del margen
+\setlength{\emergencystretch}{3em}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue, citecolor=black}
+
+% ---------- Estilo de código ----------
+% Tildes y signos del español dentro de los bloques de código
+\lstset{literate=
+  {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+  {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1
+  {¿}{{\textquestiondown}}1 {¡}{{\textexclamdown}}1
+  {✔}{{$\checkmark$}}1 {ℹ}{{\textit{i}}}1 {…}{{...}}3
+}
+
+\lstdefinestyle{consola}{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+\lstdefinelanguage{Dart}{
+  morekeywords={abstract,as,assert,async,await,break,case,catch,class,const,
+    continue,default,do,else,enum,extends,false,final,for,get,if,implements,import,in,is,
+    late,new,null,on,required,return,set,static,super,switch,this,throw,true,
+    try,var,void,while,with,double,int,bool,String,List,Map,Future,Stream},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{JavaScript}{
+  morekeywords={const,let,function,return,if,else,for,of,new,null,true,false,
+    require,module,exports,async,await,throw,switch,case,default},
+  sensitive=true,
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]",
+  morestring=[b]`
+}
+
+\lstdefinelanguage{XML}{
+  morestring=[b]",
+  morecomment=[s]{<!--}{-->},
+  sensitive=true
+}
+
+\lstdefinestyle{dart}{
+  style=consola,
+  language=Dart,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{orange!70!black}
+}
+
+\lstdefinestyle{js}{
+  style=consola,
+  language=JavaScript,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{orange!70!black}
+}
+
+\lstdefinestyle{xml}{
+  style=consola,
+  language=XML,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{orange!70!black}
+}
+
+\lstset{style=consola}
+\renewcommand{\lstlistingname}{Código}
+
+% ---------- Figuras ----------
+% \figura{ruta}{descripcion}: inserta la imagen si existe en el proyecto;
+% si no, muestra un recuadro que indica qué captura colocar.
+\newcommand{\marcador}[1]{%
+  \fbox{\parbox[c][6cm][c]{0.85\textwidth}{\centering\small\textit{Insertar captura: #1}}}%
+}
+\newcommand{\figura}[2]{%
+  \IfFileExists{#1}{\includegraphics[width=0.85\textwidth,height=0.4\textheight,keepaspectratio]{#1}}{\marcador{#2}}%
+}
+
+\captionsetup{labelfont=bf, labelsep=period, justification=centering}
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+
+% ---------- Diagramas ----------
+\tikzset{
+  inicio/.style={ellipse, draw, fill=gray!15, minimum width=2.4cm, minimum height=0.8cm, font=\small},
+  proceso/.style={rectangle, draw, text width=4.4cm, align=center, minimum height=0.8cm, font=\small},
+  decision/.style={diamond, draw, aspect=2.5, text width=2.6cm, align=center, inner sep=0pt, font=\small},
+  flecha/.style={-{Stealth[length=2mm]}, thick}
+}
+
+\begin{document}
+
+% ---------- Portada ----------
+\begin{titlepage}
+    \centering
+    \vfill
+    \includegraphics[width=0.7\textwidth]{logo-espe.png}\par
+    \vspace{0.8cm}
+    {\Large \bfseries Universidad de las Fuerzas Armadas ESPE \par}
+    \vspace{0.25cm}
+    {\large Sede Sangolquí \par}
+    \vspace{0.6cm}
+    {\large \textbf{Carrera:} Ingeniería de Software \par}
+    \vspace{0.25cm}
+    {\large \textbf{NRC:} 36873 \par}
+    \vspace{0.6cm}
+    {\Large \bfseries Tarea 2.3: Crear una aplicación móvil utilizando menús contextuales -- Tienda de tecnología con notificaciones push \par}
+    \vspace{0.6cm}
+    {\large \textbf{Integrantes:} \par}
+    \vspace{0.2cm}
+    {\large
+    Marcelo Acuña \par
+    Abner Arboleda \par
+    Christian Bonifaz \par
+    Esteban Santos \par
+    }
+    \vspace{0.5cm}
+    {\large \textbf{Materia:} Desarrollo de Aplicaciones Móviles \par}
+    \vspace{0.8cm}
+    {\large \textbf{Docente:} Ing. Doris Chicaiza .Mgtr\par}
+    \vspace{0.4cm}
+    {\large Sangolquí, 4 de diciembre de 2026 \par}
+    \vfill
+\end{titlepage}
+\tableofcontents
+\newpage
+
+% ---------- 1. Introducción ----------
+\section{Introducción}
+
+Un menú contextual muestra las acciones que se pueden realizar sobre un elemento concreto de la pantalla, como un producto o un pedido, y aparece cuando el usuario lo mantiene presionado. Así la interfaz se mantiene limpia y las acciones secundarias quedan a un gesto de distancia \citep{m3menus, fluttershowmenu}. En una aplicación de compras, otro elemento clave son las notificaciones push: mensajes que el servidor envía al teléfono aunque la aplicación esté cerrada, y que permiten avisar al cliente cuando su pedido cambia de estado. En Android y Flutter este servicio lo ofrece Firebase Cloud Messaging (FCM) \citep{fcm, flutterfiremessaging}.
+
+Este informe documenta el desarrollo de \textbf{Voltio}, una aplicación de compras de artículos de tecnología hecha en Flutter. El usuario inicia sesión, revisa el catálogo, agrega productos al carrito y registra un pedido. Al confirmar la compra recibe una notificación push, y recibe otra cada vez que el pedido pasa por los estados registrado, en preparación, listo y entregado. Las notificaciones recibidas se pueden consultar en la propia aplicación. Las acciones sobre productos, artículos del carrito, pedidos y avisos se ofrecen mediante menús contextuales. El envío de las notificaciones lo realiza una API REST propia construida con Node.js y Express, que usa el mismo proyecto de Firebase del proyecto \texttt{pry012\_notificaciones\_push} trabajado en clase. La organización del código sigue la de la tarea anterior: \textit{Clean Architecture}, MVVM y Provider \citep{martin2017, provider}.
+
+% ---------- 2. Objetivos ----------
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar una aplicación móvil de compras en Flutter que use menús contextuales y notificaciones push enviadas desde una API REST, para informar al cliente sobre el estado de sus pedidos.
+
+\subsection{Objetivos específicos}
+
+\begin{itemize}[leftmargin=1.5cm]
+  \item Implementar menús contextuales para las acciones sobre productos, carrito, pedidos y notificaciones.
+  \item Construir una API REST en Node.js que registre los pedidos y envíe notificaciones con Firebase Cloud Messaging en cada cambio de estado.
+  \item Verificar el funcionamiento con pruebas automatizadas y en un emulador Android.
+\end{itemize}
+
+% ---------- 3. Trabajos relacionados ----------
+\section{Trabajos relacionados}
+
+\begin{enumerate}[leftmargin=1.5cm]
+  \item \citet{pozo2023} desarrolló con Flutter una aplicación de comercio electrónico para gestionar las ventas de insumos textiles y publicitarios de una empresa de Ambato, con catálogo y carrito de compras. Es el antecedente más cercano en tecnología y tipo de aplicación.
+  \item \citet{torres2021delivery} construyó con React Native y Firebase una aplicación para la gestión de restaurantes afiliados a un servicio de \textit{delivery}, y usa Firebase Cloud Messaging para el envío de notificaciones. Comparte con este trabajo el uso de FCM para avisar sobre pedidos.
+  \item \citet{cherrez2024} desarrolló una aplicación móvil para sistematizar el proceso de pedidos de un restaurante de comida rápida. Entre sus requisitos de interfaz incluye menús interactivos y notificaciones push, dos elementos centrales de esta tarea.
+  \item \citet{bolanos2025} creó una aplicación Android para la compra en línea en un minimarket de Quito, con Firebase como servidor, carrito de compras y gestión de pedidos. Su flujo de compra es similar al de Voltio.
+  \item \citet{fentaw2020} compara React Native y Flutter construyendo la misma aplicación que consume servicios web. Su análisis respalda la elección de Flutter para una aplicación que obtiene sus datos de una API.
+\end{enumerate}
+
+% ---------- 4. Desarrollo ----------
+\section{Desarrollo}
+
+\subsection{Conceptos básicos}
+
+\begin{itemize}[leftmargin=1.5cm]
+  \item \textbf{Menú contextual:} lista de acciones que aparece junto a un elemento al mantenerlo presionado. En Flutter se abre con la función \texttt{showMenu} en la posición del dedo \citep{fluttershowmenu}. Para las opciones generales de una pantalla se usa \texttt{PopupMenuButton}, que abre el menú desde un botón \citep{flutterpopup}.
+  \item \textbf{Notificación push:} mensaje que un servidor envía a un dispositivo a través de un servicio intermedio. Firebase Cloud Messaging recibe el mensaje del servidor y lo entrega al teléfono aunque la aplicación no esté abierta \citep{fcm}.
+  \item \textbf{FID (\textit{Firebase Installation ID}):} identificador de la instalación de la aplicación en un dispositivo. La versión 17 del paquete \texttt{firebase\_messaging} lo entrega al registrar el dispositivo, y el servidor lo usa para indicar a quién enviar cada mensaje \citep{flutterfiremessaging}.
+  \item \textbf{Notificación local y canal:} con la aplicación abierta, Android no muestra la notificación de FCM, por lo que la aplicación la muestra con \texttt{flutter\_local\_notifications} \citep{localnotifications}. Desde Android 8, toda notificación pertenece a un canal, que define su importancia \citep{androidcanales}, y desde Android 13 se necesita el permiso \texttt{POST\_NOTIFICATIONS} \citep{androidpermiso}.
+  \item \textbf{API REST:} interfaz que expone recursos, como \texttt{/productos} o \texttt{/pedidos}, a los que se accede con métodos HTTP y datos en formato JSON \citep{fielding2000}.
+  \item \textbf{\textit{Clean Architecture}, MVVM y Provider:} el código se divide en dominio, datos y presentación. Los \textit{ViewModels} guardan el estado de cada pantalla y avisan los cambios con \texttt{notifyListeners()}, y Provider los pone a disposición de las vistas \citep{martin2017, smith2009, provider}.
+\end{itemize}
+
+\subsection{Herramientas}
+
+\subsubsection{Android Studio}
+
+Proporciona el SDK de Android y el emulador Pixel 6 con servicios de Google en el que se probaron las notificaciones \citep{androidstudio}.
+
+\subsubsection{Flutter y Dart}
+
+Se utilizó Flutter 3.47.7 con Dart 3.13.5 \citep{flutterdocs}. La Tabla~\ref{tab:paquetes} muestra los paquetes empleados; los de Firebase tienen las mismas versiones que el proyecto \texttt{pry012\_notificaciones\_push}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Paquetes de Flutter utilizados.}
+\label{tab:paquetes}
+\begin{tabular}{|p{4.6cm}|p{1.6cm}|p{8.2cm}|}
+\hline
+\textbf{Paquete} & \textbf{Versión} & \textbf{Uso} \\ \hline
+\texttt{provider} & 6.1.5 & Gestión de estado con \textit{ViewModels}. \\ \hline
+\texttt{http} & 1.6.0 & Consumo de la API REST. \\ \hline
+\texttt{shared\_preferences} & 2.5.6 & Sesión guardada y bandeja de notificaciones. \\ \hline
+\texttt{firebase\_core} & 5.2.0 & Conexión con el proyecto de Firebase. \\ \hline
+\texttt{firebase\_messaging} & 17.1.0 & Registro del dispositivo y recepción de mensajes de FCM. \\ \hline
+\texttt{flutter\_local\_notifications} & 23.0.4 & Notificaciones con la aplicación abierta. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Firebase}
+
+Se reutilizó el proyecto de Firebase \texttt{appnotipush-94cf3}. Para registrar la aplicación en él se instalaron Firebase CLI 15.38.1 y FlutterFire CLI 1.5.0 \citep{firebasecli, flutterfire}.
+
+\subsubsection{Node.js y Express}
+
+La API se construyó con Node.js 24 y Express 5 \citep{nodejs, express}. Para enviar las notificaciones se usó el paquete \texttt{firebase-admin} 14.5.1, el SDK de Firebase para servidores \citep{firebaseadmin}.
+
+\subsubsection{Visual Studio Code}
+
+Editor principal del proyecto, con las extensiones de Flutter y Dart \citep{vscode}.
+
+\subsection{Requisitos de la aplicación}
+
+La Tabla~\ref{tab:requisitos} relaciona cada requisito de la tarea con la parte del proyecto que lo cumple.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Requisitos de la tarea y su implementación.}
+\label{tab:requisitos}
+\begin{tabular}{|p{4.4cm}|p{10cm}|}
+\hline
+\textbf{Requisito} & \textbf{Implementación} \\ \hline
+Inicio de sesión & Pantalla de inicio de sesión, ruta \texttt{POST /auth/login} y sesión guardada en el teléfono. \\ \hline
+Catálogo de productos & 18 productos en 5 categorías, con búsqueda, filtros, favoritos y detalle. \\ \hline
+Registrar una compra & Carrito con selección de productos y ruta \texttt{POST /pedidos}. \\ \hline
+Notificación al confirmar & La API envía ``Compra confirmada'' al registrar el pedido. \\ \hline
+Notificación por estado & Cada cambio a en preparación, listo o entregado envía una notificación. \\ \hline
+Ver las notificaciones & Pestaña \textit{Avisos}, con las notificaciones guardadas en el teléfono. \\ \hline
+API que envía las notificaciones & \path{api/src/push.js} con \texttt{firebase-admin} y panel de la tienda en \texttt{/admin}. \\ \hline
+Menús contextuales & Menús al mantener presionado un producto, un artículo del carrito, un pedido o un aviso, y menús ``Más opciones'' en cada pantalla. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Procedimiento de desarrollo}
+
+\subsubsection*{Paso 1: Crear los proyectos}
+
+Se creó el proyecto de Flutter con sus dependencias y, dentro de él, la carpeta de la API:
+
+\begin{lstlisting}
+flutter create tarea2_3_compras
+cd tarea2_3_compras
+flutter pub add provider http shared_preferences
+flutter pub add firebase_core firebase_messaging flutter_local_notifications
+
+mkdir api
+cd api
+npm install express@5 cors firebase-admin
+\end{lstlisting}
+
+\subsubsection*{Paso 2: Conectar la aplicación con Firebase}
+
+Para no crear un proyecto nuevo, la aplicación se registró en el proyecto de Firebase de \texttt{pry012\_notificaciones\_push}. El comando \texttt{flutterfire configure} generó los archivos \texttt{lib/firebase\_options.dart} y \texttt{android/app/google-services.json}:
+
+\begin{lstlisting}
+npm install -g firebase-tools
+dart pub global activate flutterfire_cli
+firebase login
+flutterfire configure --project=appnotipush-94cf3 --platforms=android \
+  --android-package-name=com.example.tarea2_3_compras --yes
+\end{lstlisting}
+
+Para que el servidor pueda enviar mensajes se descargó, desde la consola de Firebase, la clave privada de la cuenta de servicio (\textit{Configuración del proyecto} $\rightarrow$ \textit{Cuentas de servicio}), y se guardó como \texttt{api/serviceAccountKey.json}. Este archivo no se sube al repositorio.
+
+En Android se agregó el complemento \texttt{com.google.gms.google-services} en Gradle, se activó el \textit{desugaring} de Java que exige \texttt{flutter\_local\_notifications} y se declararon los permisos y los valores por defecto de las notificaciones en el manifiesto:
+
+\begin{lstlisting}[style=xml, caption={Configuración de notificaciones (fragmento de \texttt{AndroidManifest.xml}).}, label={lst:manifest}]
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+...
+<!-- firebase_messaging 17 identifica al dispositivo por su FID -->
+<meta-data
+    android:name="firebase_messaging_installation_id_enabled"
+    android:value="true" />
+<meta-data
+    android:name="com.google.firebase.messaging.default_notification_icon"
+    android:resource="@drawable/ic_notificacion" />
+<meta-data
+    android:name="com.google.firebase.messaging.default_notification_channel_id"
+    android:value="pedidos" />
+\end{lstlisting}
+
+\subsubsection*{Paso 3: Organizar la estructura del proyecto}
+
+Se mantuvo la organización por capas de la tarea anterior. La API se ubicó en la misma carpeta para entregar todo el caso junto.
+
+\begin{lstlisting}[caption={Estructura de carpetas del proyecto.}, label={lst:estructura}]
+tarea2_3_compras/
+|-- api/                           API REST (Node.js + Express)
+|   |-- src/
+|   |   |-- app.js                 Rutas de sesión, catálogo, pedidos y panel
+|   |   |-- push.js                Envío de notificaciones con firebase-admin
+|   |   |-- reglas.js              Reglas de los pedidos y textos de los avisos
+|   |   |-- semilla.js             Productos, usuarios y pedidos iniciales
+|   |   `-- server.js              Inicio del servidor en el puerto 3000
+|   |-- public/admin/              Panel de la tienda
+|   |-- public/productos/          Imágenes de los productos
+|   `-- test/api.test.js           Pruebas de la API
+|-- lib/
+|   |-- core/                      Dirección de la API
+|   |-- domain/
+|   |   |-- entities/              Usuario, Producto, ItemCarrito, Pedido, Notificacion
+|   |   |-- repositories/          Contratos (Auth, Producto, Pedido, Push...)
+|   |   |-- usecases/              Iniciar sesión, confirmar compra, activar avisos...
+|   |   `-- reglas/                Reglas de compra
+|   |-- data/
+|   |   |-- datasources/           API REST, FCM, notificaciones locales, almacenamiento
+|   |   |-- models/                Conversión desde y hacia JSON
+|   |   `-- repositories/          Implementación de los repositorios
+|   |-- presentation/
+|   |   |-- viewmodels/            ViewModels con ChangeNotifier
+|   |   |-- views/                 Pantallas
+|   |   |-- widgets/               Menú contextual, pista del pedido, tarjetas
+|   |   `-- theme/                 Colores, tipografía y formas
+|   |-- routes/app_routes.dart     Rutas nombradas
+|   |-- firebase_options.dart      Generado por flutterfire configure
+|   `-- main.dart                  Inyección de dependencias y MaterialApp
+`-- test/                          Pruebas de dominio, datos y widgets
+\end{lstlisting}
+
+La Figura~\ref{fig:capas} muestra la dependencia entre capas. La capa de datos es la única que se comunica con la API y con Firebase.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \node[proceso, text width=5.4cm, fill=gray!10] (pres) {\textbf{Presentación}\\ Vistas, menús contextuales y \textit{ViewModels} (Provider)};
+  \node[proceso, text width=5.4cm, below=1.1cm of pres] (dom) {\textbf{Dominio}\\ Entidades, reglas de compra, casos de uso y contratos};
+  \node[proceso, text width=5.4cm, below=1.1cm of dom, fill=gray!10] (dat) {\textbf{Datos}\\ Modelos JSON, \textit{datasources} y repositorios};
+  \node[proceso, text width=3.4cm, right=1.5cm of dat] (api) {\textbf{API REST}\\ Node.js + Express};
+  \node[proceso, text width=3.4cm, above=1.1cm of api] (fcm) {\textbf{Firebase Cloud Messaging}};
+
+  \draw[flecha] (pres) -- node[right, font=\scriptsize] {ejecuta casos de uso} (dom);
+  \draw[flecha] (dat) -- node[right, font=\scriptsize] {implementa los contratos} (dom);
+  \draw[flecha] (dat) -- node[above, font=\scriptsize] {HTTP / JSON} (api);
+  \draw[flecha] (api) -- node[right, font=\scriptsize] {envía el mensaje} (fcm);
+  \draw[flecha] (fcm) -- node[above, sloped, font=\scriptsize] {entrega al teléfono} (dat);
+\end{tikzpicture}
+\caption{Capas de la aplicación y comunicación con la API y con Firebase.}
+\label{fig:capas}
+\end{figure}
+
+\subsubsection*{Paso 4: Construir la API REST}
+
+La API expone las rutas de la Tabla~\ref{tab:endpoints}. Las rutas del cliente exigen la cabecera \texttt{Authorization: Bearer <token>}, que se obtiene al iniciar sesión; las contraseñas se guardan cifradas con \texttt{scrypt}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Rutas de la API REST.}
+\label{tab:endpoints}
+\begin{tabular}{|p{1.5cm}|p{5.2cm}|p{7.7cm}|}
+\hline
+\textbf{Método} & \textbf{Ruta} & \textbf{Descripción} \\ \hline
+POST & \texttt{/auth/login} & Inicia sesión y devuelve un token. \\ \hline
+POST & \texttt{/auth/logout} & Cierra la sesión y olvida el dispositivo. \\ \hline
+GET & \texttt{/productos?categoria=\&q=} & Catálogo, con filtro por categoría y texto. \\ \hline
+POST & \texttt{/dispositivos} & Registra el FID del teléfono para el usuario de la sesión. \\ \hline
+GET & \texttt{/pedidos} y \texttt{/pedidos/:id} & Pedidos del usuario con su historial de estados. \\ \hline
+POST & \texttt{/pedidos} & Registra la compra, descuenta el stock y envía ``Compra confirmada''. \\ \hline
+PATCH & \texttt{/admin/api/pedidos/:id} & Avanza el pedido al siguiente estado y envía la notificación. \\ \hline
+POST & \texttt{/admin/api/notificaciones} & Envía un aviso libre a un cliente. \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Reglas de los pedidos.} Un pedido debe tener al menos un producto, no puede superar el stock disponible ni las 5 unidades por producto, y avanza un estado a la vez, sin saltar ni retroceder:
+
+\begin{lstlisting}[style=js, caption={Validación del cambio de estado (fragmento de \texttt{reglas.js}).}, label={lst:reglasjs}]
+// Orden en que avanza un pedido. No se puede saltar ni retroceder un estado.
+const ESTADOS = ['registrado', 'en_preparacion', 'listo', 'entregado'];
+
+function siguienteEstado(estado) {
+  const i = ESTADOS.indexOf(estado);
+  return i >= 0 && i < ESTADOS.length - 1 ? ESTADOS[i + 1] : null;
+}
+
+// Devuelve un mensaje de error o null si el cambio es válido
+function validarCambioEstado(actual, nuevo) {
+  if (!ESTADOS.includes(nuevo)) {
+    return `El estado debe ser uno de: ${ESTADOS.join(', ')}`;
+  }
+  if (actual === 'entregado') return 'El pedido ya fue entregado';
+  if (nuevo !== siguienteEstado(actual)) {
+    return `El pedido está "${ETIQUETAS[actual]}" y solo puede pasar a "${ETIQUETAS[siguienteEstado(actual)]}"`;
+  }
+  return null;
+}
+\end{lstlisting}
+
+\textbf{Envío de las notificaciones.} El archivo \texttt{push.js} arma el mensaje de FCM con un título, un cuerpo y un bloque \texttt{data} que lleva el número de pedido y el estado; la aplicación usa esos datos para abrir el pedido correcto. El mensaje se dirige al canal \texttt{pedidos} de Android y se envía con \texttt{sendEachForMulticast} a todos los dispositivos del cliente:
+
+\begin{lstlisting}[style=js, caption={Construcción y envío del mensaje de FCM (fragmento de \texttt{push.js}).}, label={lst:push}]
+function crearMensaje(fids, { titulo, cuerpo, datos = {} }) {
+  // FCM solo acepta textos en el bloque data
+  const data = Object.fromEntries(
+    Object.entries({ ...datos, titulo, cuerpo }).map(([k, v]) => [k, String(v)]),
+  );
+  return {
+    fids,
+    notification: { title: titulo, body: cuerpo },
+    data,
+    android: {
+      priority: 'high',
+      notification: { channelId: CANAL_ANDROID, icon: 'ic_notificacion', color: '#B7D433' },
+    },
+  };
+}
+...
+const respuesta = await messaging.sendEachForMulticast(crearMensaje(fids, contenido));
+\end{lstlisting}
+
+Si la clave de la cuenta de servicio no existe, el servidor funciona en modo simulado: registra la notificación pero no la envía. La función \texttt{notificar} de \texttt{app.js} busca los FID del cliente, envía el mensaje, olvida los dispositivos que Firebase ya no reconoce y guarda un registro de cada notificación. La ruta \texttt{PATCH} la usa después de validar el cambio de estado:
+
+\begin{lstlisting}[style=js, caption={Cambio de estado y envío de la notificación (fragmento de \texttt{app.js}).}, label={lst:patch}]
+// Actualiza el estado del pedido y envía la notificación push al cliente
+app.patch('/admin/api/pedidos/:id', async (req, res) => {
+  const pedido = buscar(datos().pedidos, req.params.id);
+  if (!pedido) return responderError(res, 404, 'Pedido no encontrado');
+
+  const { estado } = req.body ?? {};
+  const mensaje = reglas.validarCambioEstado(pedido.estado, estado);
+  if (mensaje) return responderError(res, 409, mensaje);
+
+  pedido.estado = estado;
+  pedido.historial.push({ estado, fecha: fechaIso() });
+  db.guardar();
+
+  const notificacion = await notificarEstado(pedido);
+  res.json({ ...conEstado(pedido), notificacion });
+});
+\end{lstlisting}
+
+Cada estado tiene su propio texto, definido en \texttt{reglas.js} (Tabla~\ref{tab:mensajes}). La respuesta incluye el campo \texttt{notificacion}, con el modo de envío y el número de dispositivos alcanzados.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Notificaciones que envía la API.}
+\label{tab:mensajes}
+\begin{tabular}{|p{3cm}|p{4.6cm}|p{6.8cm}|}
+\hline
+\textbf{Estado} & \textbf{Título} & \textbf{Mensaje} \\ \hline
+Registrado & Compra confirmada & Tu pedido \#N por \$total quedó registrado. \\ \hline
+En preparación & Pedido \#N en preparación & Estamos revisando y empacando tus productos. \\ \hline
+Listo & Pedido \#N listo & Tu pedido está empacado y sale a entrega en breve. \\ \hline
+Entregado & Pedido \#N entregado & Gracias por comprar en Voltio. Esperamos que lo disfrutes. \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Panel de la tienda.} Para cambiar el estado de los pedidos sin herramientas externas, la API sirve en \texttt{/admin} una página que muestra los pedidos con su progreso, un botón \textit{Pasar a\ldots} para avanzar cada uno, los dispositivos registrados, un formulario para enviar avisos libres y el historial de notificaciones enviadas (Figura~\ref{fig:panel}).
+
+\begin{figure}[H]
+    \centering
+    \figura{capturas/api_consola.png}{Terminal tras ejecutar npm start: "API Voltio escuchando en el puerto 3000", modo Firebase (appnotipush-94cf3) y direcciones}
+    \caption{API iniciada en modo Firebase.}
+    \label{fig:consola}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \figura{capturas/panel_admin.png}{Panel de la tienda en http://localhost:3000/admin con los pedidos, botones Pasar a, dispositivos registrados y avisos enviados}
+    \caption{Panel de la tienda: cada botón \textit{Pasar a\ldots} envía una notificación push.}
+    \label{fig:panel}
+\end{figure}
+
+\subsubsection*{Paso 5: Implementar la capa de dominio}
+
+La entidad \texttt{Pedido} define los estados en el mismo orden que la API, con el texto que muestra la aplicación en cada uno:
+
+\begin{lstlisting}[style=dart, caption={Estados del pedido (fragmento de \texttt{pedido.dart}).}, label={lst:estados}]
+//estados en el orden en que avanza un pedido
+enum EstadoPedido {
+  registrado('registrado', 'Registrado', 'Recibimos tu compra'),
+  enPreparacion('en_preparacion', 'En preparación', 'Estamos empacando tus productos'),
+  listo('listo', 'Listo', 'Tu pedido sale a entrega'),
+  entregado('entregado', 'Entregado', 'Pedido entregado');
+
+  //valor que usa la API
+  final String clave;
+  final String etiqueta;
+  final String descripcion;
+  ...
+  bool get esFinal => this == entregado;
+}
+\end{lstlisting}
+
+La clase \texttt{ReglasCompra} repite las reglas de la API para avisar al usuario antes de enviar la compra, y el caso de uso \texttt{ConfirmarCompra} compra solo los productos seleccionados del carrito:
+
+\begin{lstlisting}[style=dart, caption={Caso de uso para confirmar la compra (\texttt{confirmar\_compra.dart}).}, label={lst:confirmar}]
+class ConfirmarCompra {
+  final PedidoRepository repository;
+
+  ConfirmarCompra(this.repository);
+
+  //registra el pedido con los items seleccionados del carrito
+  Future<Pedido> ejecutar(List<ItemCarrito> items, String direccion) async {
+    final seleccionados = items.where((i) => i.seleccionado).toList();
+    final motivo = ReglasCompra.validarCompra(seleccionados);
+    if (motivo != null) throw ReglaNegocioException(motivo);
+    if (direccion.trim().isEmpty) {
+      throw const ReglaNegocioException('Ingresa la dirección de entrega');
+    }
+    return repository.registrarPedido(seleccionados, direccion.trim());
+  }
+}
+\end{lstlisting}
+
+La conexión con Firebase también se definió como un contrato del dominio, de modo que la presentación no depende de Firebase y en las pruebas se reemplaza por una versión falsa:
+
+\begin{lstlisting}[style=dart, caption={Contrato de las notificaciones push (\texttt{push\_repository.dart}).}, label={lst:contrato}]
+//conexion del dispositivo con Firebase Cloud Messaging
+abstract class PushRepository {
+  //pide permiso, obtiene el FID del dispositivo y lo registra en la API
+  Future<RegistroPush> activar();
+
+  //notificaciones que llegan con la app abierta
+  Stream<Notificacion> get recibidas;
+
+  //id del pedido de una notificacion que el usuario toco
+  Stream<int> get pedidosAbiertos;
+}
+\end{lstlisting}
+
+\subsubsection*{Paso 6: Recibir las notificaciones en la capa de datos}
+
+La clase \texttt{NotificacionesPush} agrupa el acceso a FCM y a las notificaciones locales. Al iniciar sesión pide el permiso de notificaciones, registra el dispositivo y obtiene su FID, que luego se envía a la API con \texttt{POST /dispositivos}:
+
+\begin{lstlisting}[style=dart, caption={Registro del dispositivo en FCM (fragmento de \texttt{notificaciones\_push.dart}).}, label={lst:registrar}]
+//Android 13+ e iOS piden permiso para mostrar notificaciones
+Future<bool> solicitarPermiso() async {
+  final ajustes = await _messaging.requestPermission();
+  return ajustes.authorizationStatus == AuthorizationStatus.authorized ||
+      ajustes.authorizationStatus == AuthorizationStatus.provisional;
+}
+
+//registra el dispositivo en FCM y devuelve su FID.
+//Se escucha onRegistered antes de register() para no perder el evento
+Future<String> registrar() async {
+  final primerFid = _messaging.onRegistered.first;
+  await _messaging.register();
+  return primerFid.timeout(_tiempoMaximoRegistro);
+}
+\end{lstlisting}
+
+Los mensajes se tratan de forma distinta según el estado de la aplicación (Figura~\ref{fig:flujopush}):
+
+\begin{itemize}[leftmargin=1.5cm]
+  \item \textbf{Aplicación abierta:} llega por \texttt{FirebaseMessaging.onMessage}. El repositorio lo guarda en la bandeja, lo muestra como notificación local y lo emite para que la pantalla actualice el pedido.
+  \item \textbf{Aplicación en segundo plano o cerrada:} Android muestra la notificación por sí solo, y una función de nivel superior, marcada con \texttt{@pragma('vm:entry-point')}, la guarda en la bandeja.
+  \item \textbf{Toque en la notificación:} \texttt{onMessageOpenedApp} y \texttt{getInitialMessage} entregan el mensaje, y la aplicación abre el pedido indicado en el bloque \texttt{data}.
+\end{itemize}
+
+\begin{lstlisting}[style=dart, caption={Mensajes en segundo plano y con la aplicación abierta.}, label={lst:recibir}]
+//notificaciones_push.dart: corre en otro isolate, por eso inicializa Firebase
+@pragma('vm:entry-point')
+Future<void> manejarMensajeEnSegundoPlano(RemoteMessage mensaje) async {
+  DartPluginRegistrant.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await BandejaLocal(AlmacenPreferencias())
+      .agregar(notificacionDesdeMensaje(mensaje));
+}
+
+//push_repository_impl.dart: mensaje con la aplicación abierta
+Future<void> _alRecibir(RemoteMessage mensaje) async {
+  final notificacion = notificacionDesdeMensaje(mensaje);
+  final nueva = await bandeja.agregar(notificacion);
+  if (!nueva) return;
+  await push.mostrar(notificacion);
+  _recibidas.add(notificacion);
+}
+\end{lstlisting}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.5cm]
+  \node[proceso, text width=5.2cm] (panel) {Panel: \textit{Pasar a Listo}};
+  \node[proceso, text width=5.2cm, below=of panel] (api) {\texttt{PATCH /admin/api/pedidos/:id}\\ valida el cambio y guarda el estado};
+  \node[proceso, text width=5.2cm, below=of api] (admin) {\texttt{firebase-admin}: \texttt{sendEachForMulticast} a los FID del cliente};
+  \node[proceso, text width=5.2cm, below=of admin, fill=gray!10] (fcm) {Firebase Cloud Messaging};
+  \node[decision, below=0.7cm of fcm] (abierta) {¿Aplicación abierta?};
+  \node[proceso, text width=4.2cm, below left=0.8cm and -1.2cm of abierta] (si) {\texttt{onMessage}: guarda en Avisos, muestra notificación local y actualiza el pedido};
+  \node[proceso, text width=4.2cm, below right=0.8cm and -1.2cm of abierta] (no) {Android muestra la notificación y el manejador la guarda en Avisos};
+  \node[proceso, text width=4.2cm, below=0.6cm of no] (toque) {Al tocarla se abre el pedido};
+
+  \draw[flecha] (panel) -- (api);
+  \draw[flecha] (api) -- (admin);
+  \draw[flecha] (admin) -- (fcm);
+  \draw[flecha] (fcm) -- (abierta);
+  \draw[flecha] (abierta) -| node[above, pos=0.25] {Sí} (si);
+  \draw[flecha] (abierta) -| node[above, pos=0.25] {No} (no);
+  \draw[flecha] (no) -- (toque);
+\end{tikzpicture}
+\caption{Recorrido de una notificación de cambio de estado.}
+\label{fig:flujopush}
+\end{figure}
+
+\subsubsection*{Paso 7: Implementar la capa de presentación con Provider}
+
+En \texttt{main.dart} se registra el manejador de mensajes en segundo plano y se crean los repositorios, que \texttt{crearProveedores} convierte en casos de uso y \textit{ViewModels}. Como recibe los repositorios por parámetro, las pruebas pueden reemplazarlos por versiones falsas:
+
+\begin{lstlisting}[style=dart, caption={Inyección de dependencias (fragmento de \texttt{main.dart}).}, label={lst:main}]
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  //se registra lo antes posible para guardar los mensajes que
+  //llegan con la app cerrada (Firebase se inicializa despues, al activar)
+  if (pushSoportado) {
+    FirebaseMessaging.onBackgroundMessage(manejarMensajeEnSegundoPlano);
+  }
+
+  //inyeccion de dependencias: datasource -> repository -> usecase -> viewmodel
+  final cliente = ApiCliente();
+  final almacen = AlmacenPreferencias();
+  final bandeja = BandejaLocal(almacen);
+
+  runApp(
+    MultiProvider(
+      providers: crearProveedores(
+        auth: AuthRepositoryImpl(api: AuthApi(cliente), local: SesionLocal(almacen), cliente: cliente),
+        productos: ProductoRepositoryImpl(ProductoApi(cliente)),
+        pedidos: PedidoRepositoryImpl(PedidoApi(cliente)),
+        notificaciones: NotificacionRepositoryImpl(bandeja),
+        push: PushRepositoryImpl(
+          push: NotificacionesPush(),
+          api: DispositivoApi(cliente),
+          bandeja: bandeja,
+        ),
+      ),
+      child: const VoltioApp(),
+    ),
+  );
+}
+\end{lstlisting}
+
+La Tabla~\ref{tab:viewmodels} resume la responsabilidad de cada \textit{ViewModel}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{\textit{ViewModels} de la aplicación.}
+\label{tab:viewmodels}
+\begin{tabular}{|p{4.8cm}|p{9.6cm}|}
+\hline
+\textbf{\textit{ViewModel}} & \textbf{Responsabilidad} \\ \hline
+\texttt{SesionViewModel} & Iniciar, restaurar y cerrar la sesión. \\ \hline
+\texttt{NavegacionViewModel} & Pestaña seleccionada en la barra inferior. \\ \hline
+\texttt{CatalogoViewModel} & Productos, categorías, búsqueda, filtros y favoritos. \\ \hline
+\texttt{CarritoViewModel} & Artículos, cantidades, selección, dirección y confirmación de la compra. \\ \hline
+\texttt{PedidoViewModel} & Lista de pedidos; vuelve a pedir uno cuando llega su notificación. \\ \hline
+\texttt{NotificacionViewModel} & Estado del registro en FCM, bandeja de avisos y notificaciones tocadas. \\ \hline
+\end{tabular}
+\end{table}
+
+Las rutas se definieron como constantes en \texttt{AppRoutes}. La pantalla principal agrupa en una barra inferior las pestañas Inicio, Catálogo, Carrito, Pedidos y Avisos; las rutas de detalle reciben su objeto mediante \texttt{arguments} (Tabla~\ref{tab:rutas}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Rutas nombradas y argumentos.}
+\label{tab:rutas}
+\begin{tabular}{|p{4.6cm}|p{3.6cm}|p{6.2cm}|}
+\hline
+\textbf{Pantalla} & \textbf{Ruta} & \textbf{Argumento} \\ \hline
+Arranque & \texttt{/} & -- \\ \hline
+Inicio de sesión & \texttt{/login} & -- \\ \hline
+Principal (cinco pestañas) & \texttt{/principal} & -- \\ \hline
+Detalle del producto & \texttt{/producto} & \texttt{Producto} \\ \hline
+Detalle del pedido & \texttt{/pedido} & \texttt{ArgumentosPedido}: número y si se acaba de confirmar \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Paso 8: Crear el menú contextual reutilizable}
+
+Todos los menús contextuales usan el \textit{widget} \texttt{MenuContextual}. Al mantener presionado un elemento, este se reduce un poco para indicar que se abrirá el menú; al completarse el gesto, el teléfono vibra y el menú aparece en la posición del dedo, encabezado por el nombre del elemento. En la PC el mismo menú se abre con clic derecho.
+
+\begin{lstlisting}[style=dart, caption={\textit{Widget} de menú contextual (fragmento de \texttt{menu\_contextual.dart}).}, label={lst:menu}]
+//abre el menu contextual en la posicion donde el usuario mantuvo presionado
+Future<T?> mostrarMenuContextual<T>(BuildContext context, {
+  required Offset posicion,
+  required List<OpcionMenu<T>> opciones,
+  String? titulo,
+}) {
+  final overlay = Overlay.of(context).context.findRenderObject()! as RenderBox;
+  HapticFeedback.mediumImpact();
+  return showMenu<T>(
+    context: context,
+    position: RelativeRect.fromRect(posicion & const Size(1, 1), Offset.zero & overlay.size),
+    items: _entradas(opciones, titulo: titulo),
+  );
+}
+
+class _MenuContextualState<T> extends State<MenuContextual<T>> {
+  ...
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: widget.alTocar,
+      onLongPressDown: (_) => _presionar(true),
+      onLongPressCancel: () => _presionar(false),
+      onLongPressStart: (d) => _abrir(d.globalPosition),
+      onSecondaryTapDown: (d) => _abrir(d.globalPosition),
+      //el elemento se hunde un poco para indicar que se abrira el menu
+      child: AnimatedScale(
+        scale: _presionado ? 0.97 : 1,
+        duration: const Duration(milliseconds: 160),
+        child: widget.child,
+      ),
+    );
+  }
+}
+\end{lstlisting}
+
+Las opciones se arman en el momento de abrir el menú, para que reflejen el estado actual. Por ejemplo, un producto agotado muestra la opción \textit{Agotado} deshabilitada, y la de favoritos cambia de texto según el producto ya esté guardado o no:
+
+\begin{lstlisting}[style=dart, caption={Opciones del menú de un producto (fragmento de \texttt{acciones\_producto.dart}).}, label={lst:opciones}]
+OpcionMenu(
+  valor: AccionProducto.agregarCarrito,
+  texto: producto.agotado ? 'Agotado' : 'Agregar al carrito',
+  icono: Icons.add_shopping_cart_outlined,
+  habilitada: !producto.agotado,
+),
+OpcionMenu(
+  valor: AccionProducto.favorito,
+  texto: favorito ? 'Quitar de favoritos' : 'Agregar a favoritos',
+  icono: favorito ? Icons.favorite : Icons.favorite_border,
+),
+\end{lstlisting}
+
+La Tabla~\ref{tab:menus} resume los menús de la aplicación. Las acciones que borran algo se muestran en rojo y ofrecen \textit{Deshacer} o piden confirmación.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Menús contextuales de la aplicación.}
+\label{tab:menus}
+\begin{tabular}{|p{3.4cm}|p{3.4cm}|p{7.6cm}|}
+\hline
+\textbf{Elemento} & \textbf{Cómo se abre} & \textbf{Opciones} \\ \hline
+Producto (inicio y catálogo) & Mantener presionado & Ver detalle, Agregar al carrito, Agregar o quitar de favoritos, Más de la categoría. \\ \hline
+Artículo del carrito & Mantener presionado & Ver producto, Agregar uno más, Quitar el último, Quitar del carrito (con Deshacer). \\ \hline
+Pedido & Mantener presionado & Ver seguimiento, Volver a comprar, Copiar número de pedido, Actualizar estado. \\ \hline
+Aviso & Mantener presionado & Ver pedido, Marcar como leído o no leído, Eliminar aviso (con Deshacer). \\ \hline
+Catálogo & Botón ``\ldots'' & Ver solo favoritos, Quitar filtros. \\ \hline
+Carrito & Botón ``\ldots'' & Seleccionar o quitar selección, Quitar seleccionados, Vaciar carrito. \\ \hline
+Detalle del pedido & Botón ``\ldots'' & Volver a comprar, Copiar número de pedido, Actualizar estado. \\ \hline
+Avisos & Botón ``\ldots'' & Marcar todos como leídos, Borrar todos. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Paso 9: Definir el diseño visual}
+
+El diseño se basó en una referencia de aplicación de compras: fondo blanco, productos sobre recuadros grises redondeados, botones principales de color lima y una barra de navegación inferior con contadores. Se usó la tipografía Onest en toda la aplicación. La Tabla~\ref{tab:colores} muestra la paleta definida en \texttt{Paleta}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Paleta de colores de la aplicación.}
+\label{tab:colores}
+\begin{tabular}{|p{3cm}|p{2.4cm}|p{8.8cm}|}
+\hline
+\textbf{Color} & \textbf{Código} & \textbf{Uso} \\ \hline
+\texttt{lima} & \texttt{\#C8EE3C} & Botones principales, pestaña activa y pista del pedido. \\ \hline
+\texttt{niebla} & \texttt{\#F0F1EC} & Fondo de productos, campos de texto y tarjetas. \\ \hline
+\texttt{tinta} & \texttt{\#1B1D1F} & Títulos, textos y avisos inferiores. \\ \hline
+\texttt{gris} & \texttt{\#7D8279} & Textos de apoyo, fechas y precios anteriores. \\ \hline
+\texttt{menta} & \texttt{\#A7DCCF} & Estado ``Listo'' y avisos libres. \\ \hline
+\texttt{ambar} & \texttt{\#F3C969} & Estado ``En preparación''. \\ \hline
+\texttt{error} & \texttt{\#C2412D} & Errores, contadores y acciones que borran. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Paso 10: Inicio de sesión y catálogo}
+
+El inicio de sesión valida el correo y la contraseña antes de llamar a la API, y ofrece una cuenta de prueba. Al entrar, la aplicación registra el dispositivo en FCM. La pestaña Inicio muestra el pedido en curso con su pista de progreso, las categorías y las ofertas; el catálogo permite buscar y filtrar por categoría.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/login_validacion.png}{Inicio de sesión con los errores "Ingresa tu correo" e "Ingresa tu contraseña"}\\[2pt]
+        {\small (a) Validación de campos}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/login.png}{Inicio de sesión con la cuenta de prueba ana@voltio.ec}\\[2pt]
+        {\small (b) Cuenta de prueba}
+    \end{minipage}
+    \caption{Pantalla de inicio de sesión.}
+    \label{fig:login}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/inicio.png}{Pestaña Inicio: saludo, pedido nro. 2 en curso, categorías y ofertas de la semana}\\[2pt]
+        {\small (a) Inicio}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/catalogo.png}{Catálogo con buscador, categorías y cuadrícula de 18 productos}\\[2pt]
+        {\small (b) Catálogo}
+    \end{minipage}
+    \caption{Inicio y catálogo de productos.}
+    \label{fig:catalogo}
+\end{figure}
+
+\subsubsection*{Paso 11: Menús contextuales de los productos}
+
+Al mantener presionado un producto aparece su menú contextual. Si el producto está agotado, la opción de agregar al carrito se muestra deshabilitada. Al agregar un producto, un aviso inferior ofrece ir al carrito.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/menu_producto.png}{Menú contextual del iPhone 13 Pro}\\[2pt]
+        {\small (a) Menú de un producto}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/menu_agotado.png}{Menú de la base de carga con la opción Agotado deshabilitada}\\[2pt]
+        {\small (b) Producto agotado}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/agregado_carrito.png}{Aviso "Agregaste iPhone 13 Pro al carrito" con la acción Ver carrito}\\[2pt]
+        {\small (c) Producto agregado}
+    \end{minipage}
+    \caption{Menú contextual de los productos.}
+    \label{fig:menuproducto}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/menu_catalogo.png}{Menú Más opciones del catálogo: Ver solo favoritos y Quitar filtros}\\[2pt]
+        {\small (a) Menú ``Más opciones'' del catálogo}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/detalle_producto.png}{Detalle del Samsung Galaxy S10 con valoración, stock, precio y botón Agregar al carrito}\\[2pt]
+        {\small (b) Detalle del producto}
+    \end{minipage}
+    \caption{Opciones del catálogo y detalle del producto.}
+    \label{fig:detalleproducto}
+\end{figure}
+
+\subsubsection*{Paso 12: Carrito y compra}
+
+En el carrito se puede cambiar la cantidad de cada producto y elegir cuáles comprar. El menú contextual de cada artículo permite verlo, aumentar o reducir su cantidad o quitarlo, con la opción de deshacer. Al tocar \textit{Confirmar compra}, un diálogo muestra el total y la dirección de entrega.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/carrito.png}{Carrito con iPhone 13 Pro y Samsung Galaxy S10, total 1548 dólares}\\[2pt]
+        {\small (a) Carrito}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/menu_carrito.png}{Menú contextual del Samsung Galaxy S10 en el carrito}\\[2pt]
+        {\small (b) Menú de un artículo}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/quitar_deshacer.png}{Aviso "Quitaste Samsung Galaxy S10" con la acción Deshacer}\\[2pt]
+        {\small (c) Quitar con Deshacer}
+    \end{minipage}
+    \caption{Menú contextual de los artículos del carrito.}
+    \label{fig:carrito}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/menu_mas_carrito.png}{Menú Más opciones del carrito: Quitar selección, Quitar seleccionados y Vaciar carrito}\\[2pt]
+        {\small (a) Menú ``Más opciones'' del carrito}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/confirmar_compra.png}{Diálogo "¿Confirmar la compra?" con el total y la dirección de entrega}\\[2pt]
+        {\small (b) Confirmación de la compra}
+    \end{minipage}
+    \caption{Opciones del carrito y confirmación de la compra.}
+    \label{fig:confirmar}
+\end{figure}
+
+Al confirmar, la API registra el pedido, descuenta el stock y envía la notificación ``Compra confirmada''. La aplicación abre el seguimiento del pedido con un aviso que indica si la notificación salió; si la API está en modo simulado o el teléfono no está registrado, el aviso lo explica.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/compra_notificacion.png}{Notificación push "Compra confirmada: Tu pedido nro. 4 por 289 dólares quedó registrado" sobre la pantalla del pedido}\\[2pt]
+        {\small (a) Notificación recibida}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/compra_confirmada.png}{Pedido nro. 4 en estado Registrado con el aviso "Compra confirmada. Te enviamos una notificación con el resumen."}\\[2pt]
+        {\small (b) Seguimiento del pedido}
+    \end{minipage}
+    \caption{Notificación push al confirmar la compra.}
+    \label{fig:compra}
+\end{figure}
+
+\subsubsection*{Paso 13: Notificaciones de cambio de estado}
+
+Desde el panel de la tienda se avanza el pedido. Con la aplicación abierta, la notificación llega y la pista del pedido avanza sola, sin recargar la pantalla. Con la aplicación en segundo plano, Android muestra la notificación en la barra del sistema, y al tocarla se abre el pedido correspondiente.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/estado_preparacion.png}{Pedido nro. 4 en estado En preparación, con la pista avanzada al segundo tramo}\\[2pt]
+        {\small (a) En preparación}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/estado_listo.png}{Pedido nro. 4 en estado Listo, con la pista avanzada al tercer tramo}\\[2pt]
+        {\small (b) Listo}
+    \end{minipage}
+    \caption{El seguimiento se actualiza al llegar cada notificación.}
+    \label{fig:estados}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/segundo_plano.png}{Barra de notificaciones de Android con Pedido nro. 4 entregado, listo, en preparación y Compra confirmada}\\[2pt]
+        {\small (a) Notificaciones en la barra del sistema}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \figura{capturas/abrir_desde_notificacion.png}{Pedido nro. 4 Entregado abierto al tocar la notificación, con los cuatro estados y sus horas}\\[2pt]
+        {\small (b) Pedido abierto desde la notificación}
+    \end{minipage}
+    \caption{Notificaciones con la aplicación en segundo plano.}
+    \label{fig:segundoplano}
+\end{figure}
+
+\subsubsection*{Paso 14: Pedidos y avisos}
+
+La pestaña Pedidos separa los pedidos en curso de los entregados. La pestaña Avisos muestra las notificaciones recibidas, con un punto en las no leídas, e incluye los avisos libres enviados desde el panel. El perfil indica si el dispositivo está registrado para recibir notificaciones.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/pedidos.png}{Pestaña Pedidos con En curso y Entregados}\\[2pt]
+        {\small (a) Pedidos}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/menu_pedido.png}{Menú contextual del pedido nro. 2}\\[2pt]
+        {\small (b) Menú de un pedido}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/menu_detalle_pedido.png}{Menú Más opciones del detalle del pedido}\\[2pt]
+        {\small (c) Menú del detalle}
+    \end{minipage}
+    \caption{Pedidos y sus menús.}
+    \label{fig:pedidos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/avisos.png}{Pestaña Avisos con las notificaciones del pedido nro. 4}\\[2pt]
+        {\small (a) Avisos recibidos}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/menu_aviso.png}{Menú contextual de un aviso: Ver pedido, Marcar como leído, Eliminar aviso}\\[2pt]
+        {\small (b) Menú de un aviso}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \figura{capturas/aviso_libre.png}{Aviso libre "Envío gratis este fin de semana" en la parte superior de Avisos}\\[2pt]
+        {\small (c) Aviso libre}
+    \end{minipage}
+    \caption{Notificaciones recibidas en el dispositivo.}
+    \label{fig:avisos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \figura{capturas/perfil.png}{Hoja del perfil con la dirección de entrega, "Avisos activados" y Cerrar sesión}
+    \caption{Perfil con el estado de las notificaciones.}
+    \label{fig:perfil}
+\end{figure}
+
+\subsection{Pruebas}
+
+\subsubsection*{Pruebas automatizadas}
+
+Se escribieron 12 pruebas para la API con el módulo \texttt{node:test} y 23 para la aplicación con \texttt{flutter\_test} \citep{fluttertesting}. Las pruebas de la API usan un servicio de envío falso que registra los mensajes en lugar de enviarlos a Firebase, y las de la aplicación reemplazan la API y FCM por repositorios en memoria. La Tabla~\ref{tab:pruebas} resume lo que se comprueba.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Pruebas automatizadas.}
+\label{tab:pruebas}
+\begin{tabular}{|p{3.2cm}|p{1.4cm}|p{9.8cm}|}
+\hline
+\textbf{Conjunto} & \textbf{Pruebas} & \textbf{Qué se comprueba} \\ \hline
+API (\texttt{npm test}) & 12 & Inicio de sesión, rutas protegidas, filtros del catálogo, compra con descuento de stock y notificación, pedidos vacíos o sin stock, avance de un estado a la vez, dispositivos por usuario, cierre de sesión, limpieza de FID no válidos y formato del mensaje de FCM. \\ \hline
+Datos & 6 & Token en las peticiones, lectura del pedido y del resultado del envío, sesión expirada, falta de conexión y sesión guardada. \\ \hline
+Dominio & 11 & Reglas de compra, compra solo de lo seleccionado, carrito con deshacer, conversión de mensajes de FCM, bandeja sin duplicados y conservación del resultado del envío al recargar pedidos. \\ \hline
+\textit{Widgets} & 6 & Inicio de sesión, menús contextuales del producto y del carrito, compra confirmada, notificación que actualiza el pedido, toque en una notificación y cierre de sesión. \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{lstlisting}[caption={Resultado de la ejecución de las pruebas.}, label={lst:resultado}]
+> npm test
+✔ inicia sesión sin devolver la contraseña
+✔ confirma una compra, descuenta stock y envía la notificación
+✔ el pedido avanza un estado a la vez y notifica cada cambio
+✔ olvida los dispositivos que Firebase ya no reconoce
+✔ el mensaje de FCM apunta a FIDs y usa el canal de pedidos
+...
+ℹ tests 12   ℹ pass 12   ℹ fail 0
+
+> flutter analyze
+No issues found!
+
+> flutter test
+00:10 +23: All tests passed!
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \figura{capturas/pruebas_api.png}{Terminal con la salida de npm test: 12 pruebas aprobadas}
+    \caption{Pruebas de la API.}
+    \label{fig:pruebasapi}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \figura{capturas/pruebas_flutter.png}{Terminal con flutter analyze sin problemas y flutter test con 23 pruebas aprobadas}
+    \caption{Análisis estático y pruebas de la aplicación.}
+    \label{fig:pruebasflutter}
+\end{figure}
+
+\subsubsection*{Pruebas en el emulador}
+
+Las notificaciones se probaron con la API en modo Firebase y la aplicación instalada en un emulador Pixel 6 con servicios de Google. La Tabla~\ref{tab:casos} muestra los casos comprobados.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Pruebas de notificaciones y menús en el emulador.}
+\label{tab:casos}
+\begin{tabular}{|p{4.6cm}|p{4.6cm}|p{5.2cm}|}
+\hline
+\textbf{Caso} & \textbf{Acción} & \textbf{Resultado} \\ \hline
+Compra confirmada & Confirmar la compra del pedido \#4 & Llega la notificación y el seguimiento indica que se envió (Figura~\ref{fig:compra}). \\ \hline
+Cambio de estado con la aplicación abierta & Pasar el pedido \#4 a En preparación y a Listo & La pista avanza sola y el aviso se guarda (Figura~\ref{fig:estados}). \\ \hline
+Aplicación en segundo plano & Pasar el pedido \#4 a Entregado & Android muestra la notificación en la barra (Figura~\ref{fig:segundoplano}a). \\ \hline
+Tocar la notificación & Tocar ``Pedido \#4 entregado'' & Se abre el pedido \#4 (Figura~\ref{fig:segundoplano}b). \\ \hline
+Aviso libre & Enviar un aviso desde el panel & Aparece en Avisos (Figura~\ref{fig:avisos}c). \\ \hline
+Salto de estado & \texttt{PATCH} de Registrado a Listo & La API responde 409: solo puede pasar a En preparación. \\ \hline
+Producto agotado & Mantener presionada la base de carga & Opción \textit{Agotado} deshabilitada (Figura~\ref{fig:menuproducto}b). \\ \hline
+\end{tabular}
+\end{table}
+
+Durante estas pruebas se observó que, cuando llegan varias notificaciones seguidas de la misma aplicación, Android las agrupa y no siempre las muestra como ventana emergente; todas quedan en la barra del sistema. También se corrigieron dos errores: el aviso del seguimiento perdía el resultado del envío cuando la aplicación volvía a consultar el pedido, y los errores del formulario de inicio de sesión seguían visibles después de usar la cuenta de prueba. Para el primero se agregó una prueba automatizada.
+
+% ---------- 5. Conclusiones ----------
+\section{Conclusiones}
+
+\begin{enumerate}[leftmargin=1.5cm]
+  \item Un único \textit{widget} de menú contextual permitió ofrecer acciones sobre productos, artículos del carrito, pedidos y avisos con el mismo gesto y el mismo aspecto. Como las opciones se calculan al abrir el menú, siempre reflejan el estado actual, por ejemplo un producto agotado o un aviso ya leído.
+  \item Enviar las notificaciones desde la API, en el mismo momento en que se registra el pedido o cambia su estado, garantiza que el cliente reciba un aviso por cada cambio, sin importar desde dónde se haga ese cambio.
+  \item Tratar por separado los mensajes con la aplicación abierta, en segundo plano y al tocar la notificación fue necesario para que todas las notificaciones queden guardadas en Avisos y para que cada una abra el pedido correcto.
+\end{enumerate}
+
+% ---------- 6. Recomendaciones ----------
+\section{Recomendaciones}
+
+\begin{enumerate}[leftmargin=1.5cm]
+  \item Probar las notificaciones en un emulador o teléfono con servicios de Google y con el permiso de notificaciones concedido, porque sin ellos FCM no entrega los mensajes.
+  \item No subir al repositorio la clave de la cuenta de servicio de Firebase, ya que permite enviar mensajes en nombre del proyecto; conviene guardarla fuera del código o en una variable de entorno.
+  \item Enviar en el bloque \texttt{data} del mensaje los datos que la aplicación necesita, como el número de pedido, para poder abrir la pantalla correcta al tocar la notificación.
+\end{enumerate}
+
+% ---------- 7. Anexos ----------
+\section*{Anexos}
+\addcontentsline{toc}{section}{Anexos}
+
+\subsection*{Anexo A: Repositorio del proyecto}
+
+El código fuente completo de la aplicación y de la API está publicado en GitHub:
+
+\begin{center}
+\url{https://github.com/adarboleda/clases_moviles/tree/main/tarea2_3_compras}
+\end{center}
+
+% ---------- 8. Bibliografía (APA 7) ----------
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.5em}
+
+\bibitem[Bolaños Quintanilla(2025)]{bolanos2025}
+Bolaños Quintanilla, C. A. (2025). \textit{Desarrollo de una aplicación móvil para Android que facilite el proceso de compra en línea para los clientes del minimarket Granero Patiño, optimizando la experiencia de usuario y la gestión de pedidos} [Proyecto de titulación, Pontificia Universidad Católica del Ecuador]. Repositorio PUCE. \url{https://repositorio.puce.edu.ec/bitstreams/855a1e75-6580-47c8-b16f-e90440a2e004/download}
+
+\bibitem[Cherrez Chinche(2024)]{cherrez2024}
+Cherrez Chinche, W. J. (2024). \textit{Aplicación móvil para sistematizar el proceso de pedidos en el restaurante de comida rápida Pollo Express} [Trabajo de integración curricular, Universidad Estatal de Bolívar]. Repositorio UEB. \url{https://dspace.ueb.edu.ec/bitstream/123456789/6749/1/TESIS%20F%20WASHINGTON%20CHERREZ.pdf}
+
+\bibitem[Fentaw(2020)]{fentaw2020}
+Fentaw, A. E. (2020). \textit{Cross platform mobile application development: A comparison study of React Native vs Flutter} [Tesis de maestría, University of Jyväskylä]. JYX. \url{https://urn.fi/URN:NBN:fi:jyu-202006295155}
+
+\bibitem[Fielding(2000)]{fielding2000}
+Fielding, R. T. (2000). \textit{Architectural styles and the design of network-based software architectures} [Tesis doctoral, University of California, Irvine]. \url{https://ics.uci.edu/~fielding/pubs/dissertation/top.htm}
+
+\bibitem[Firebase(s.f.-a)]{fcm}
+Firebase. (s.f.-a). \textit{Firebase Cloud Messaging}. Google. \url{https://firebase.google.com/docs/cloud-messaging}
+
+\bibitem[Firebase(s.f.-b)]{firebaseadmin}
+Firebase. (s.f.-b). \textit{Add the Firebase Admin SDK to your server}. Google. \url{https://firebase.google.com/docs/admin/setup}
+
+\bibitem[Firebase(s.f.-c)]{firebasecli}
+Firebase. (s.f.-c). \textit{Firebase CLI reference}. Google. \url{https://firebase.google.com/docs/cli}
+
+\bibitem[FlutterFire(s.f.-a)]{flutterfire}
+FlutterFire. (s.f.-a). \textit{Add Firebase to your Flutter app}. Google. \url{https://firebase.google.com/docs/flutter/setup}
+
+\bibitem[FlutterFire(s.f.-b)]{flutterfiremessaging}
+FlutterFire. (s.f.-b). \textit{firebase\_messaging} (Versión 17.1.0) [Paquete de Dart]. pub.dev. \url{https://pub.dev/packages/firebase_messaging}
+
+\bibitem[Flutter Team(s.f.-a)]{flutterdocs}
+Flutter Team. (s.f.-a). \textit{Flutter documentation}. Google. \url{https://docs.flutter.dev}
+
+\bibitem[Flutter Team(s.f.-b)]{flutterpopup}
+Flutter Team. (s.f.-b). \textit{PopupMenuButton class}. Google. \url{https://api.flutter.dev/flutter/material/PopupMenuButton-class.html}
+
+\bibitem[Flutter Team(s.f.-c)]{fluttershowmenu}
+Flutter Team. (s.f.-c). \textit{showMenu function}. Google. \url{https://api.flutter.dev/flutter/material/showMenu.html}
+
+\bibitem[Flutter Team(s.f.-d)]{fluttertesting}
+Flutter Team. (s.f.-d). \textit{Testing Flutter apps}. Google. \url{https://docs.flutter.dev/testing/overview}
+
+\bibitem[Google(s.f.-a)]{androidstudio}
+Google. (s.f.-a). \textit{Android Studio}. Android Developers. \url{https://developer.android.com/studio}
+
+\bibitem[Google(s.f.-b)]{androidcanales}
+Google. (s.f.-b). \textit{Create and manage notification channels}. Android Developers. \url{https://developer.android.com/develop/ui/views/notifications/channels}
+
+\bibitem[Google(s.f.-c)]{androidpermiso}
+Google. (s.f.-c). \textit{Notification runtime permission}. Android Developers. \url{https://developer.android.com/develop/ui/views/notifications/notification-permission}
+
+\bibitem[Google(s.f.-d)]{m3menus}
+Google. (s.f.-d). \textit{Menus}. Material Design 3. \url{https://m3.material.io/components/menus/overview}
+
+\bibitem[Martin(2017)]{martin2017}
+Martin, R. C. (2017). \textit{Clean architecture: A craftsman's guide to software structure and design}. Prentice Hall.
+
+\bibitem[Microsoft(s.f.)]{vscode}
+Microsoft. (s.f.). \textit{Visual Studio Code}. \url{https://code.visualstudio.com}
+
+\bibitem[OpenJS Foundation(s.f.-a)]{express}
+OpenJS Foundation. (s.f.-a). \textit{Express: Fast, unopinionated, minimalist web framework for Node.js}. \url{https://expressjs.com}
+
+\bibitem[OpenJS Foundation(s.f.-b)]{nodejs}
+OpenJS Foundation. (s.f.-b). \textit{Node.js documentation}. \url{https://nodejs.org/docs/latest/api/}
+
+\bibitem[Pozo Pozo(2023)]{pozo2023}
+Pozo Pozo, J. E. (2023). \textit{Aplicación móvil e-commerce utilizando Flutter para la gestión de ventas de insumos textiles y publicitarios en la empresa mercantil Makamba Cía. Ltda.} [Trabajo de integración curricular, Universidad Técnica de Ambato]. Repositorio UTA. \url{https://repositorio.uta.edu.ec/bitstream/123456789/38404/1/t2230ti.pdf}
+
+\bibitem[Rousselet(s.f.)]{provider}
+Rousselet, R. (s.f.). \textit{provider} (Versión 6.1.5) [Paquete de Dart]. pub.dev. \url{https://pub.dev/packages/provider}
+
+\bibitem[Smith(2009)]{smith2009}
+Smith, J. (2009). Patterns: WPF apps with the Model-View-ViewModel design pattern. \textit{MSDN Magazine, 24}(2). \url{https://learn.microsoft.com/en-us/archive/msdn-magazine/2009/february/patterns-wpf-apps-with-the-model-view-viewmodel-design-pattern}
+
+\bibitem[Torres Apolinario(2021)]{torres2021delivery}
+Torres Apolinario, D. A. (2021). \textit{Aplicación móvil para la gestión administrativa de restaurantes afiliados al servicio de delivery aplicando la metodología SWIRL} [Trabajo de titulación, Universidad Técnica de Machala]. Repositorio UTMACH. \url{https://repositorio.utmachala.edu.ec/bitstream/48000/17868/1/TTFIC-2021-IS-DE00036.pdf}
+
+\bibitem[Wilkins(s.f.)]{localnotifications}
+Wilkins, M. (s.f.). \textit{flutter\_local\_notifications} (Versión 23.0.4) [Paquete de Dart]. pub.dev. \url{https://pub.dev/packages/flutter_local_notifications}
+
+\end{thebibliography}
+
+\end{document}
