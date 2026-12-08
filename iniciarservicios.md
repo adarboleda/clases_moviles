@@ -1,0 +1,1 @@
+powershell -ExecutionPolicy Bypass -File .\iniciar_apis.ps1
